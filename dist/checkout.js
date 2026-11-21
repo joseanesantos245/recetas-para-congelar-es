@@ -28,7 +28,8 @@
   async function load() {
     try {
       const response = await fetch('/api/checkout/config?' + new URLSearchParams({ plan }));
-      if (!response.ok) throw new Error('No encontramos esta oferta. Por favor, vuelve a la página principal.');
+      if (response.status === 404) throw new Error('No encontramos esta oferta.');
+      if (!response.ok) throw new Error('El pago no está disponible en este momento. Inténtalo de nuevo en unos minutos.');
       config = await response.json();
 
       document.getElementById('product-name').textContent = config.name;
@@ -58,6 +59,7 @@
         mode: 'payment',
         amount: config.sale,
         currency: config.currency.toLowerCase(),
+        paymentMethodTypes: ['card'],
         locale: 'es',
         appearance: {
           theme: 'stripe',

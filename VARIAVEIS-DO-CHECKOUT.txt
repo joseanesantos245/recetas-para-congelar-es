@@ -1,5 +1,5 @@
 OFERTA ES — VARIAVEIS E INTEGRACAO DO CHECKOUT
-Atualizado em 20/11/2026
+Atualizado em 21/11/2026
 
 ESTADO DESTA ETAPA
 STRIPE_MODE=live no servidor e em wrangler.toml.
@@ -7,7 +7,8 @@ Chave restrita de producao e chave publica live configuradas.
 Conta Stripe confirmou charges_enabled=true pela verificacao do checkout.
 Webhook live configurado e assinatura conferida sem transacao financeira.
 Nenhum cartao foi informado e nenhuma cobranca real foi efetuada na validacao.
-Entrega automatica dos arquivos ainda depende da integracao dos produtos.
+A oferta informa entrega por e-mail apos a confirmacao do pagamento.
+Deixe o envio manual pronto enquanto a entrega automatica nao for integrada.
 Destino de producao: we_1Udh2KC11MX8ABq8AQLhf2m2.
 Destino de teste: we_1UdfIMC11MX8ABq8gA1AaIVx.
 Segredos dos dois destinos sao diferentes.
@@ -88,6 +89,11 @@ TROCA DE CREDENCIAIS
 
 REPOSITORIO E PUBLICACAO
 wrangler.toml usa keep_vars=true e assets.run_worker_first=true.
-Deploys do backend compartilhado precisam preservar a extensao Oferta ES.
-Nao substituir o backend por um build local antigo.
+O codigo da Oferta ES faz parte do build oficial do gokoco-tiktok desde
+o commit 0fbc08b da branch main. OFERTA_ESPANHA_ENABLED=true fica no
+wrangler.jsonc da Bella Mix e habilita o entrypoint do checkout.
+Apos publicar a Bella Mix, confira HTTP 200, ready=true e mode=live em
+/api/checkout/config?plan=basic e /api/checkout/config?plan=premium.
+Se o backend voltar a responder 503, verifique se a versao publicada
+exporta OfertaEspanhaCheckout antes de alterar as chaves da Stripe.
 Relatorios tecnicos estao em revisao/.
