@@ -12,7 +12,9 @@ not_found_handling = "none"
 [vars]
 STRIPE_MODE = "live"
 
+# Preços, reserva e registro dos pedidos ficam no Backend Universal (loja "oferta-espanha",
+# Ecossistema/backends/backend-universal). A cobrança continua aqui, na Stripe.
 [[services]]
 binding = "BELLA_CHECKOUT"
-service = "gokoco-tiktok"
+service = "backend-universal"
 entrypoint = "OfertaEspanhaCheckout"
